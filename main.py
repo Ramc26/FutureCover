@@ -12,6 +12,40 @@ st.set_page_config(
     layout="wide"
 )
 
+# --- Custom Styling (Fonts & Footer) ---
+st.markdown("""
+    <style>
+        /* Import Poppins Font from Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        /* Apply Font to Whole App (Sidebar & Main) */
+        html, body, [class*="st-"], .stApp {
+            font-family: 'Poppins', sans-serif !important;
+        }
+        
+        /* Sticky Footer Style */
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: #f8f9fa; /* Light grey background */
+            color: #6c757d;
+            text-align: center;
+            padding: 10px;
+            font-size: 0.85rem;
+            border-top: 1px solid #e9ecef;
+            z-index: 9999;
+            box-shadow: 0px -2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+    
+    <!-- Sticky Footer HTML -->
+    <div class="footer">
+        Made with 💻 & ☕ by <b><a href="ramc26.github.io/RamTechSuite">Ram Bikkina</a></b> | <i>"Because money doesn't grow on trees, but inflation sure does!"</i> 🌳💸
+    </div>
+""", unsafe_allow_html=True)
+
 # --- Helper Functions ---
 def calculate_age(born):
     today = date.today()
@@ -97,8 +131,8 @@ def main():
     # --- Header ---
     st.title("FutureCover 🛡️")
     st.markdown("""
-    **Secure your family's lifestyle.** Calculate the inflation-proof corpus required to replace your 
-    financial contribution over the next 20-40 years.
+    **Secure your family's future.** Calculate the inflation-proof corpus required to maintain your family's 
+    lifestyle for the next 20-40 years if you aren't around.
     """)
     st.divider()
 
@@ -106,38 +140,49 @@ def main():
     with st.sidebar:
         st.header("⚙️ Configuration")
         
-        st.subheader("1. Personal Profile")
-        name = st.text_input("Name", "Arjun")
-        dob = st.date_input("Date of Birth", min_value=date(1960, 1, 1), value=date(1990, 1, 1))
+        st.subheader("1. Profile")
+        name = st.text_input("Name", "Arjun", help="Used to personalize your report and analysis.")
+        dob = st.date_input("Date of Birth", min_value=date(1960, 1, 1), value=date(1990, 1, 1), 
+                            help="We use your DOB to calculate your current age and determine when your coverage should ideally end (e.g., retirement age).")
         current_age = calculate_age(dob)
         st.caption(f"Calculated Age: **{current_age} Years**")
         
-        salary = st.number_input("Monthly Take Home Salary (₹)", min_value=0, value=75000, step=1000)
+        salary = st.number_input("Monthly Take Home Salary (₹)", min_value=0, value=75000, step=1000, 
+                                 help="Used to calculate your 'Expense Ratio' (Burn Rate). We'll warn you if your expenses are eating up too much of your income.")
 
         st.subheader("2. Market Assumptions")
-        inflation = st.slider("Avg. Annual Inflation (%)", min_value=4.0, max_value=10.0, value=6.0, step=0.5)
+        inflation = st.slider("Avg. Annual Inflation (%)", min_value=4.0, max_value=10.0, value=6.0, step=0.5,
+                              help="The rate at which the cost of living increases every year. In India, 6-7% is a standard assumption for long-term planning.")
         
         st.subheader("3. Safety Settings")
-        safety_margin = st.slider("Safety Margin (%)", 0, 20, 10, help="Adds a buffer for unexpected costs/errors.")
+        safety_margin = st.slider("Safety Margin (%)", 0, 20, 10, 
+                                  help="Adds a percentage buffer to the final calculation. This protects against calculation errors or unexpected future cost spikes.")
 
     # --- Main Area: Expense Inputs ---
-    col_left, col_right = st.columns([1, 1])
+    st.subheader("💸 Monthly Expenses")
+    st.caption("Enter your current monthly spending. We will adjust these for future inflation automatically.")
 
-    with col_left:
-        st.subheader("💸 Monthly Expenses")
-        st.info("Input current costs. We will inflate these for you.")
-        
-        rent = st.number_input("🏠 Rent / Maintenance", min_value=0, value=15000, step=500)
-        groceries = st.number_input("🛒 Groceries & Household", min_value=0, value=10000, step=500)
-        utilities = st.number_input("💡 Utilities (Bills/Net)", min_value=0, value=3000, step=100)
+    col_essentials, col_lifestyle = st.columns([1, 1])
 
-    with col_right:
-        st.subheader("&nbsp;") # Spacer
-        st.warning("⚠️ **Exclude** EMIs/Loans (Home, Car). Term plans cover those debts separately.")
+    with col_essentials:
+        st.markdown("#### 🏠 Essentials (Needs)")
+        rent = st.number_input("Rent / Maintenance", min_value=0, value=15000, step=500,
+                               help="Your monthly housing cost. If you own a home, include maintenance/society charges here.")
+        groceries = st.number_input("Groceries & Household", min_value=0, value=10000, step=500,
+                                    help="Food, cleaning supplies, toiletries, and other daily household necessities.")
+        utilities = st.number_input("Utilities (Bills/Net)", min_value=0, value=3000, step=100,
+                                    help="Electricity, Water, Gas, Internet, and Mobile bills.")
+        travel = st.number_input("Travel / Fuel", min_value=0, value=4000, step=500,
+                                 help="Fuel for your car/bike, public transport, cabs, or vehicle maintenance.")
+
+    with col_lifestyle:
+        st.markdown("#### 🍿 Lifestyle (Wants)")
+        lifestyle = st.number_input("Dining & Leisure", min_value=0, value=5000, step=500,
+                                    help="Eating out, ordering in (Zomato/Swiggy), movies, OTT subscriptions, and shopping.")
+        future_buffer = st.number_input("Misc / Medical Buffer", min_value=0, value=3000, step=500,
+                                        help="A monthly buffer for medicines, doctor visits, or small unplanned expenses.")
         
-        travel = st.number_input("⛽ Travel / Fuel", min_value=0, value=4000, step=500)
-        lifestyle = st.number_input("🍿 Lifestyle (Dining/Apps)", min_value=0, value=5000, step=500)
-        future_buffer = st.number_input("🏥 Misc / Medical Buffer", min_value=0, value=3000, step=500)
+        st.info("⚠️ **Note:** Do NOT include Home/Car Loan EMIs here. A Term Plan should cover the outstanding loan principal *separately*.")
 
     total_monthly_expenses = rent + groceries + utilities + travel + lifestyle + future_buffer
     
@@ -146,7 +191,7 @@ def main():
     m_col1, m_col2, m_col3 = st.columns(3)
     
     with m_col2:
-        st.metric(label="Total Monthly Lifestyle Cost", value=format_indian_comma(total_monthly_expenses))
+        st.metric(label="Total Monthly Lifestyle Cost", value=format_indian_comma(total_monthly_expenses), help="This is the base amount we will inflate over the years.")
     
     with m_col3:
         if salary > 0:
@@ -158,10 +203,12 @@ def main():
                 st.progress(expense_ratio/100, text="✅ Healthy Savings Potential")
             else:
                 st.progress(expense_ratio/100, text="ℹ️ Moderate")
+        else:
+             st.write("**Expense Ratio:** N/A")
 
     # --- Calculation & Logic ---
-    if total_monthly_expenses > salary:
-        st.error(f"⚠️ **Error:** Expenses ({format_indian_comma(total_monthly_expenses)}) cannot exceed Salary ({format_indian_comma(salary)}).")
+    if total_monthly_expenses > salary and salary > 0:
+        st.error(f"⚠️ **Error:** Expenses ({format_indian_comma(total_monthly_expenses)}) cannot exceed Salary ({format_indian_comma(salary)}). Please check your inputs.")
     elif total_monthly_expenses == 0:
         st.warning("Please enter your expenses above to generate the analysis.")
     else:
@@ -231,11 +278,11 @@ def main():
             st.markdown("##### Smart Recommendations")
             # Logic adapted from main.py
             if current_age < 30:
-                st.info(f"💡 As you are {current_age}, consider a **35-40 year term**. This covers you through your prime earning years and usually locks in a lower premium.")
+                st.info(f"💡 As you are **{current_age}**, consider a **35-40 year term**. This covers you through your prime earning years and usually locks in a lower premium.")
             elif current_age < 45:
-                st.info(f"💡 As you are {current_age}, a **25-30 year term** is ideal to cover you until standard retirement age.")
+                st.info(f"💡 As you are **{current_age}**, a **25-30 year term** is ideal to cover you until standard retirement age.")
             else:
-                st.info(f"💡 As you are {current_age}, a **15-20 year term** may be sufficient to cover remaining working years.")
+                st.info(f"💡 As you are **{current_age}**, a **15-20 year term** may be sufficient to cover remaining working years.")
 
             st.markdown("##### Annual Breakdown")
             display_df = df[["Label", "Until Age", "Cover Amount Required"]].rename(columns={
