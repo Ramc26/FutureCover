@@ -2,65 +2,92 @@
 
 ### **"How much Term Insurance do I actually need?"**
 
-If you've ever asked yourself that question, you're in the right place. **FutureCover** helps you calculate the financial safety net your family would need to maintain their lifestyle for the next **20 to 40 years**, without worrying about inflation silently eating away at the money.
+Most people pick a random number like **“1 Crore”** and hope it’s enough.
+**FutureCover** helps you calculate the *scientifically accurate* financial safety net your family needs to maintain their lifestyle until your planned retirement age.
 
 ---
 
-## 🤔 **What is this?**
+## 🤔 **The Logic: Capital Drawdown Method**
 
-Most people pick a random number like *“1 Crore”* and hope it’s enough.
+Unlike basic calculators that simply sum future expenses, FutureCover uses the **Capital Drawdown (Net Present Value)** approach — the same method used by professional financial planners.
 
-It usually isn’t.
+It assumes two things happen simultaneously if you're not around:
 
-**FutureCover acts as a financial time machine.**
-It takes your current monthly expenses, projects them into the future using inflation, and tells you the **exact lump sum** your family would need **today** to comfortably sustain life for decades.
+1. **Inflation** increases your family’s monthly expenses each year.
+2. **Investment Returns** grow the insurance claim amount (corpus) kept in the bank.
+
+The tool computes the **exact corpus needed today** such that, when invested at a conservative rate (e.g., Fixed Deposits), it can fund your family's rising expenses for 30–40 years and hit **zero exactly when intended**.
+
+![FutureCover Analysis Screenshot](./shots/Analysis.png)
+---
+
+## 🎛️ **Key Inputs**
+
+### **1. Profile & Goal**
+
+* **Current Age & Salary:** Benchmarks your financial stage.
+* **Protection Goal (Target Age):** Insurance is needed only until:
+
+  * Your dependents become financially independent, or
+  * You reach your intended retirement age.
+
+> **Example:**
+> If you're 30 and plan to retire at 60, you need coverage for **30 years**.
 
 ---
 
-## 🎛️ **What are the inputs?**
+### **2. Financials**
 
-### **1. Personal Profile**
+* **Monthly Expenses:** Categorized into:
 
-* **Monthly Salary:**
-  Used to calculate your *Burn Rate*.
-  If you earn ₹1,00,000 but spend ₹90,000, the tool flags your lifestyle as risky.
+  * **Needs:** Rent, Bills, Groceries
+  * **Wants:** Dining Out, Shopping, Travel
+* **Outstanding Loans:**
 
-### **2. The Inflation Monster 📈**
+  * Added **on top** of the expense corpus.
+  * Recurring expenses ≠ One-time liabilities
+  * Loans must be settled *immediately*.
 
-* **Average Annual Inflation (%):**
-  The rate at which your cost of living increases each year.
+![Financial Inputs Overview](./shots/MoenyGo.png)
+---
 
-  **Rule of thumb (India):** 6–7% is realistic for long-term planning.
+### **3. Market Assumptions**
 
-### **3. Monthly Expenses (The important part!)**
-
-We break down your lifestyle costs into categories like:
-
-* Rent
-* Food
-* Swiggy / Eating out
-* Travel
-* Utilities
-* etc.
-
-> **Important:** Do *not* include **Home Loan EMIs** or **Car EMIs**.
-> Loans are fixed — **lifestyle expenses** grow with inflation.
-
-### **4. Safety Margin**
-
-* **“Oops” Buffer (Default: 10%)**
-  Life is unpredictable.
-  This adds a small cushion on top of your total requirement.
+* **Inflation (%):** Default 6%
+* **Investment ROI (%):** Default 6–7% (safe Debt/FD instruments)
 
 ---
 
-## 🧠 **How the Math Works**
+## 🧠 **The Math Behind It**
 
-We use a method called **Inflation-Adjusted Expense Replacement**, because:
+We use the **Present Value of a Growing Annuity** with the **Real Rate of Return**:
 
-> **Current Expense × Years = WRONG**
+### **1. Real Rate of Return**
 
-Let’s break it down with an example.
+```
+R_real = (1 + ROI) / (1 + Inflation) - 1
+```
+
+### **2. Corpus Required**
+
+```
+Corpus = AnnualExpense × [ (1 - (1 + R_real)^(-N)) / R_real ] × (1 + R_real)
+```
+
+> The final **(1 + R_real)** adjusts for expenses being required at the start of each cycle.
+
+---
+
+### **Why This Matters**
+
+* If **ROI = Inflation**, they cancel out →
+  **Corpus = Annual Expense × Years**
+
+* If **ROI > Inflation**, money grows faster →
+  **Lower cover needed**
+
+* If **ROI < Inflation**, money loses buying power →
+  **Higher cover needed**
 
 ---
 
@@ -68,55 +95,55 @@ Let’s break it down with an example.
 
 ### **Scenario**
 
-* Monthly Expenses: **₹50,000**
-* Duration: **20 Years**
-* Inflation: **6%**
+* **Monthly Expenses:** ₹50,000 (₹6,00,000 annually)
+* **Outstanding Loan:** ₹20 Lakhs
+* **Tenure:** 30 Years
+* **Inflation:** 6%
+* **ROI (FD Rate):** 7%
 
 ---
 
-### ❌ **The Wrong Way (Simple Math)**
+### **Calculation**
 
-```
-₹50,000 × 12 months × 20 years = ₹1.2 Crores
-```
+* Since ROI (7%) grows faster than Inflation (6%),
+  **Expense Corpus ≈ ₹1.68 Crores**
 
-This assumes the cost of living **never increases**.
-We all know that’s not true.
+* Simple method gives:
+  `₹50k × 12 × 30 = ₹1.8 Crores`
+  → Investment returns **save you money**.
 
----
+* Add Loan: **₹20 Lakhs**
 
-### ✅ **The FutureCover Way**
-
-We calculate year-by-year:
-
-| Year | Annual Requirement |
-| ---- | ------------------ |
-| 1    | ₹6.0 Lakhs         |
-| 2    | ₹6.36 Lakhs        |
-| 3    | ₹6.74 Lakhs        |
-| ...  | ...                |
-| 20   | ₹18.1 Lakhs        |
-
-Then we **sum all 20 years**!
-
-### **Total Needed ≈ ₹2.3 Crores**
-
-> Inflation nearly **doubles** the requirement vs the simple method.
+### ✅ **Total Recommended Cover = ₹1.88 Crores**
 
 ---
 
-## 💡 **Final Tip**
+## ✨ **Features**
 
-FutureCover calculates how much is needed **to run your home**.
+### **📱 Mobile-First**
 
-If you have large outstanding loans, use this formula:
+* Clean UI
+* Collapsible sidebar
+* Fully responsive layout
 
-```
-Total Cover Needed = FutureCover Result + Outstanding Loan Amount
-```
+### **📉 Visual Analytics**
+
+* Charts showing how coverage changes with age
+* Inflation & ROI simulations
+
+### **🥧 Spend Breakdown**
+
+* Pie charts for Needs vs. Wants
+
+### **📥 Download Report**
+
+* Export a detailed analysis report as a text file
+
+### **🇮🇳 Indian Context**
+
+* Defaults designed for Indian financial conditions (Inflation, ROI, currency formatting)
 
 ---
 
 ## **Stay safe and insured! 🚀**
 
----
